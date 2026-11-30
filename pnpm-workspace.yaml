@@ -9,7 +9,7 @@ packages:
 # package.json so Renovate/dependabot touches one file instead of five.
 catalog:
   '@sveltejs/package': ^3.0.3
-  '@sveltejs/vite-plugin-svelte': ^7.3.1
+  '@sveltejs/vite-plugin-svelte': ^7.3.2
   '@testing-library/jest-dom': ^7.0.1
   '@testing-library/svelte': ^5.4.2
   '@testing-library/user-event': ^14.6.13
