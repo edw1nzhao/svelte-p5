@@ -47,6 +47,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: ${{ inputs.ref }}
+          persist-credentials: false
 
       - uses: jdx/mise-action@6be3c7ed4c21d4f76b208d351d95aac273ebb76d # v5.2.4
         with:
@@ -71,7 +72,9 @@ jobs:
 
       - name: Publish ${{ inputs.package-dir }} with tag ${{ inputs.npm-tag }}
         working-directory: ${{ inputs.package-dir }}
-        run: npm publish --provenance --tag ${{ inputs.npm-tag }}
+        env:
+          NPM_TAG: ${{ inputs.npm-tag }}
+        run: npm publish --provenance --tag "$NPM_TAG"
 
       # `npm publish` has exited 0, printed `+ pkg@version` and written a
       # sigstore provenance statement without the version reaching the

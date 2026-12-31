@@ -16,8 +16,6 @@ on:
   deployment_status:
 
 permissions:
-  pull-requests: write
-  deployments: read
   contents: read
 
 jobs:
@@ -29,6 +27,10 @@ jobs:
       github.event.deployment_status.state == 'success' &&
       github.event.deployment.ref != 'main'
     runs-on: ubuntu-latest
+    permissions:
+      pull-requests: write
+      deployments: read
+      contents: read
     steps:
       - name: Find the open PR for the deployed branch
         id: pr
